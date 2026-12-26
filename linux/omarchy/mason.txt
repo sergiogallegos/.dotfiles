@@ -1,0 +1,13 @@
+clang-format
+codelldb
+gopls
+lua-language-server
+omnisharp
+prettier
+pyright
+ruff
+rust-analyzer
+shfmt
+stylua
+taplo
+typescript-language-server

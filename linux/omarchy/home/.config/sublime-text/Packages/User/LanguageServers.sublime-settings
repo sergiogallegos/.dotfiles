@@ -1,0 +1,27 @@
+{
+  "rust-analyzer": {
+    "enabled": true,
+    "command": [
+      "@RUST-ANALYZER@"
+    ],
+    "selector": "source.rust"
+  },
+  "pyright": {
+    "enabled": true,
+    "command": [
+      "@NODE@",
+      "@PYRIGHT-LANGSERVER@",
+      "--stdio"
+    ],
+    "selector": "source.python"
+  },
+  "typescript-language-server": {
+    "enabled": true,
+    "command": [
+      "@NODE@",
+      "@TYPESCRIPT-LANGUAGE-SERVER@",
+      "--stdio"
+    ],
+    "selector": "source.ts | source.tsx | source.js | source.jsx"
+  }
+}

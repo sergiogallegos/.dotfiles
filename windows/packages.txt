@@ -1,0 +1,1 @@
+# Pending review on Windows. One public WinGet ID per line.

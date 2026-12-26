@@ -1,44 +1,27 @@
-# dotfiles
-My Config
+# Engineering workstation dotfiles
 
-I do Software Dev just for hobbie and learning stuff. Controls Engineer is actually my main
-Job in Automation Industry Machines Desing, Programming PLC's mainly.  sergiogallegos.net
+One public repository for three operating systems. Each profile records what a local agent can verify, what to reinstall, and which preferences to keep private.
 
-1. Using a MacBookPro 15-inch, 2017, personal and hobbie laptop.
-    1. Running Ubuntu on Paralles as well to play with Linux.
+| Host | Start here | Current coverage |
+| --- | --- | --- |
+| Arch Linux with Omarchy | [Linux setup](linux/omarchy/README.md) | Desktop, terminals, editor settings, languages and developer packages. Restore tested in a disposable home. |
+| Windows | [Windows setup](windows/README.md) | PowerShell inventory and WinGet restore. Waiting for the first Windows review. |
+| macOS | [macOS setup](macos/README.md) | Homebrew inventory and Brewfile restore. Waiting for the first Mac review. |
 
-1. Windows10 Thinkpad for windows develop on my work. Most PLC
-   Programming, HMI, Robots, Motion, Electrical Control Design, etc..
-    1. Running vm in the Thinkpad like manjaro or pop os to play with Linux.
+## Give a local agent a task
 
-1. Looking for a System76 laptop to play with and to build my own PC
-   (when i'll have money to buy it , lol)
+Open the repository on the computer you want to inspect. Start with one of these requests.
 
-1. Using a Dell Latitude e6530 for hobbie, Ubuntu + Mate + i3.
+> Read AGENTS.md. Audit this machine and compare it with its profile. Show missing tools, local changes and safe additions. Leave the machine and Git history unchanged.
 
-1. Keyboard: Advantage2; nice Keyboard. and MxErgo Mouse. 2 Monitors...
+> Read AGENTS.md. Update only this OS profile from the current machine. Keep private information local, test the restore, and show me the staged diff before publishing.
 
-Comments:
+> Read AGENTS.md. Set up this new machine from its profile. Start with a dry run, explain any conflicts and preserve my local settings. Apply the reviewed choices, then verify them.
 
-1. Install iTerm2 or Alacritty or terminal you want.
-1. Install Brew / Packages / Apt/ Etc...
-1. ... Working on ! ....
+## What travels between machines
 
+The public tree holds portable templates, approved package names and setup instructions. Raw inventories stay under the ignored directory `.local/`. Keep secrets, paid software installers, activation details, wallpapers, personal files, work projects and machine-specific overrides in separate private storage.
 
-# My Linux Setup
+Use Python 3.11+ for the repository checks. Run `python3 tools/check.py` after staging selected paths, then inspect `git diff --cached`. The check examines the Git index and reports file names and rule matches without printing suspect values. It cannot establish that every file is safe to publish.
 
-Ubuntu + Mate + i3 + Vim + tmux.
-![.dotfiles](/images/DeskX.png)
-
-
-# My Mac Setup, (always changing to play with.)
-
-# iterm2 with dracula + tmux
-![.dotfiles](/images/pic1.png)
-
-# Alacritty with gruvbox + tmux
-![.dotfiles](/images/pic2.png)
-![.dotfiles](/images/pic3.png)
-![.dotfiles](/images/pic4.png)
-
-
+The [2022 tree](https://github.com/sergiogallegos/.dotfiles/tree/2fa6ab45b806a3802f8980d6c31f5c52faaa0774) preserves the earlier screenshots, shell files and linked projects. The [old Homebrew list](macos/homebrew-2022.txt) is historical reference only. A normal clone needs no submodules.

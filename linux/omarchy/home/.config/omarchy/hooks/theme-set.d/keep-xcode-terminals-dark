@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Omarchy's desktop theme sync also recolors tmux; restore our dark exception.
+[[ ${1:-} == xcode-light-desktop ]] || exit 0
+tmux list-sessions >/dev/null 2>&1 || exit 0
+palette="$HOME/.config/omarchy/themes/xcode-light-desktop/terminal-colors.toml"
+tmux set-option -g window-style 'fg=#FFFFFF,bg=#1F1F24'
+tmux set-option -g window-active-style 'fg=#FFFFFF,bg=#1F1F24'
+tmux set-option -g cursor-colour '#FFFFFF'
+tmux set-environment -g COLORFGBG '15;0'
+while IFS= read -r session; do
+  tmux set-environment -t "$session" COLORFGBG '15;0'
+done < <(tmux list-sessions -F '#{session_id}')
+osc=$(omarchy-theme-osc "$palette")
+while IFS= read -r tty; do
+  [[ $tty == /dev/pts/* ]] || continue
+  printf '%s' "$osc" > "$tty"
+done < <(tmux list-panes -a -F '#{pane_tty}' | sort -u)
+while IFS= read -r client; do
+  tmux refresh-client -t "$client"
+done < <(tmux list-clients -F '#{client_name}')

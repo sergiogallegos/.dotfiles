@@ -1,0 +1,5 @@
+#!/bin/sh
+
+export FONTCONFIG_FILE="$HOME/.config/sublime-text/fonts.conf"
+export PATH="@NODE_BIN@:$PATH"
+exec "$HOME/.local/opt/sublime_text/sublime_text" "$@"

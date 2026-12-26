@@ -1,0 +1,3 @@
+-- Keymaps are managed from lua/custom/enhanced-keymaps.lua and plugin specs.
+-- Keep this file intentionally empty so runtime plugin loading does not
+-- overwrite the main keymap table later in startup.

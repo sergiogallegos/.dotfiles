@@ -1,0 +1,292 @@
+-- Ultimate Plugin Configuration - Best of ThePrimeagen + TJ DeVries
+return {
+    -- === THEPRIMEAGEN'S SIGNATURE PLUGINS ===
+
+    -- Harpoon - ThePrimeagen's signature file navigation
+    {
+        "ThePrimeagen/harpoon",
+        branch = "harpoon2",
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+        },
+        keys = {
+            { "<leader>ma", desc = "Harpoon: Add file" },
+            { "<leader>mm", desc = "Harpoon: Toggle quick menu" },
+            { "<leader>m1", desc = "Harpoon: Go to file 1" },
+            { "<leader>m2", desc = "Harpoon: Go to file 2" },
+            { "<leader>m3", desc = "Harpoon: Go to file 3" },
+            { "<leader>m4", desc = "Harpoon: Go to file 4" },
+            { "<leader>mh", desc = "Harpoon: Previous file" },
+            { "<leader>ml", desc = "Harpoon: Next file" },
+        },
+        config = function()
+            local harpoon = require "harpoon"
+            harpoon:setup()
+
+            vim.keymap.set("n", "<leader>ma", function()
+                harpoon:list():add()
+            end, { desc = "Harpoon: Add file" })
+            vim.keymap.set("n", "<leader>mm", function()
+                harpoon.ui:toggle_quick_menu(harpoon:list())
+            end, { desc = "Harpoon: Toggle quick menu" })
+            vim.keymap.set("n", "<leader>m1", function()
+                harpoon:list():select(1)
+            end, { desc = "Harpoon: Go to file 1" })
+            vim.keymap.set("n", "<leader>m2", function()
+                harpoon:list():select(2)
+            end, { desc = "Harpoon: Go to file 2" })
+            vim.keymap.set("n", "<leader>m3", function()
+                harpoon:list():select(3)
+            end, { desc = "Harpoon: Go to file 3" })
+            vim.keymap.set("n", "<leader>m4", function()
+                harpoon:list():select(4)
+            end, { desc = "Harpoon: Go to file 4" })
+            vim.keymap.set("n", "<leader>mh", function()
+                harpoon:list():prev()
+            end, { desc = "Harpoon: Previous file" })
+            vim.keymap.set("n", "<leader>ml", function()
+                harpoon:list():next()
+            end, { desc = "Harpoon: Next file" })
+        end,
+    },
+
+    -- Fugitive - ThePrimeagen's Git integration
+    {
+        "tpope/vim-fugitive",
+        cmd = { "Git", "G", "Gdiffsplit", "Gvdiffsplit" },
+        keys = {
+            { "<leader>gs", desc = "Git status" },
+            { "<leader>gp", desc = "Git push" },
+            { "<leader>gP", desc = "Git pull" },
+            { "<leader>gc", desc = "Git commit" },
+            { "<leader>gb", desc = "Git blame" },
+            { "<leader>gl", desc = "Git log" },
+        },
+        config = function()
+            vim.keymap.set("n", "<leader>gs", vim.cmd.Git, { desc = "Git status" })
+            vim.keymap.set("n", "<leader>gp", function()
+                vim.cmd "Git push"
+            end, { desc = "Git push" })
+            vim.keymap.set("n", "<leader>gP", function()
+                vim.cmd "Git pull"
+            end, { desc = "Git pull" })
+            vim.keymap.set("n", "<leader>gc", function()
+                vim.cmd "Git commit"
+            end, { desc = "Git commit" })
+            vim.keymap.set("n", "<leader>gb", function()
+                vim.cmd "Git blame"
+            end, { desc = "Git blame" })
+            vim.keymap.set("n", "<leader>gd", function()
+                vim.cmd "Gdiffsplit"
+            end, { desc = "Git diff split" })
+            vim.keymap.set("n", "<leader>gl", function()
+                vim.cmd "Git log"
+            end, { desc = "Git log" })
+        end,
+    },
+
+    -- Zen mode - ThePrimeagen's focus mode
+    {
+        "folke/zen-mode.nvim",
+        keys = {
+            { "<leader>z", desc = "Toggle Zen mode" },
+        },
+        config = function()
+            require("zen-mode").setup {
+                window = {
+                    width = 90,
+                    options = {
+                        number = true,
+                        relativenumber = false,
+                    },
+                },
+            }
+            vim.keymap.set("n", "<leader>z", function()
+                require("zen-mode").toggle()
+            end, { desc = "Toggle Zen mode" })
+        end,
+    },
+
+    -- === TJ DEVRIES' PROFESSIONAL PLUGINS ===
+
+    -- Telescope - TJ's signature fuzzy finder (Windows compatible)
+    {
+        "nvim-telescope/telescope.nvim",
+        tag = "0.1.8",
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+            {
+                "nvim-telescope/telescope-fzf-native.nvim",
+                build = "make",
+                enabled = vim.fn.executable "make" == 1 and vim.fn.has "win32" == 0,
+            },
+        },
+        cmd = "Telescope",
+        keys = {
+            { "<leader>f", desc = "Find files" },
+            { "<C-p>", desc = "Find files" },
+            { "<leader>O", desc = "Recent project files" },
+            { "<leader>G", desc = "Search text in cwd" },
+            { "<leader>F", desc = "Find files in cwd" },
+            { "<leader>/", desc = "Search workspace" },
+            { "<leader>b", desc = "Find buffers" },
+            { "<leader>?", desc = "Command palette" },
+            { "<leader>'", desc = "Resume picker" },
+            { "<leader>s", desc = "Document symbols" },
+            { "<leader>S", desc = "Workspace symbols" },
+        },
+        config = function()
+            local telescope = require "telescope"
+            local builtin = require "telescope.builtin"
+            local actions = require "telescope.actions"
+
+            telescope.setup {
+                defaults = {
+                    mappings = {
+                        i = {
+                            ["<C-j>"] = actions.move_selection_next,
+                            ["<C-k>"] = actions.move_selection_previous,
+                            ["<C-q>"] = actions.send_to_qflist + actions.open_qflist,
+                        },
+                    },
+                },
+                pickers = {
+                    find_files = {
+                        hidden = true,
+                    },
+                },
+            }
+
+            pcall(telescope.load_extension, "fzf")
+
+            -- TJ's telescope keymaps (Windows compatible)
+            local project = require "custom.project"
+            local function find_project_files()
+                builtin.find_files { cwd = project.root() }
+            end
+            vim.keymap.set("n", "<leader>f", find_project_files, { desc = "Find project files" })
+            vim.keymap.set("n", "<C-p>", find_project_files, { desc = "Find project files" })
+            vim.keymap.set("n", "<leader>O", function()
+                builtin.oldfiles { cwd = project.root(), cwd_only = true }
+            end, { desc = "Recent project files" })
+            vim.keymap.set("n", "<leader>G", function()
+                builtin.live_grep { cwd = vim.uv.cwd() }
+            end, { desc = "Search text in cwd" })
+            vim.keymap.set("n", "<leader>F", function()
+                builtin.find_files { cwd = vim.uv.cwd() }
+            end, { desc = "Find files in cwd" })
+            vim.keymap.set("n", "<leader>/", function()
+                builtin.live_grep { cwd = project.root() }
+            end, { desc = "Search project" })
+            vim.keymap.set("n", "<leader>b", builtin.buffers, { desc = "Find buffers" })
+            vim.keymap.set("n", "<leader>?", builtin.commands, { desc = "Command palette" })
+            vim.keymap.set("n", "<leader>'", builtin.resume, { desc = "Resume picker" })
+            vim.keymap.set("n", "<leader>s", builtin.lsp_document_symbols, { desc = "Document symbols" })
+            vim.keymap.set("n", "<leader>S", builtin.lsp_workspace_symbols, { desc = "Workspace symbols" })
+        end,
+    },
+
+    -- Lualine - TJ's professional status line
+    {
+        "nvim-lualine/lualine.nvim",
+        dependencies = { "nvim-tree/nvim-web-devicons" },
+        event = "VeryLazy",
+        config = function()
+            require("lualine").setup {
+                options = {
+                    icons_enabled = true,
+                    theme = "auto",
+                    component_separators = { left = "│", right = "│" },
+                    section_separators = { left = "", right = "" },
+                    disabled_filetypes = {
+                        statusline = {},
+                        winbar = {},
+                    },
+                },
+                sections = {
+                    lualine_a = { "mode" },
+                    lualine_b = { "branch", "diff", "diagnostics" },
+                    lualine_c = {
+                        {
+                            "filename",
+                            path = 1, -- Show full path
+                            shorting_target = 40,
+                            symbols = {
+                                modified = " ●",
+                                readonly = " 🔒",
+                                unnamed = " [No Name]",
+                                newfile = " [New]",
+                            },
+                        },
+                    },
+                    lualine_x = { "encoding", "fileformat", "filetype" },
+                    lualine_y = { "progress" },
+                    lualine_z = { "location" },
+                },
+                inactive_sections = {
+                    lualine_a = {},
+                    lualine_b = {},
+                    lualine_c = {
+                        {
+                            "filename",
+                            path = 1, -- Show full path
+                            shorting_target = 40,
+                            symbols = {
+                                modified = " ●",
+                                readonly = " 🔒",
+                                unnamed = " [No Name]",
+                                newfile = " [New]",
+                            },
+                        },
+                    },
+                    lualine_x = { "location" },
+                    lualine_y = {},
+                    lualine_z = {},
+                },
+                tabline = {},
+                winbar = {},
+                inactive_winbar = {},
+                extensions = {},
+            }
+        end,
+    },
+
+    -- === COMBINED BEST PRACTICES ===
+
+    -- Undotree - Visual undo history
+    {
+        "mbbill/undotree",
+        cmd = "UndotreeToggle",
+        keys = {
+            { "<leader>u", desc = "Toggle undotree" },
+        },
+        config = function()
+            vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle, { desc = "Toggle undotree" })
+        end,
+    },
+
+    -- Trouble - Diagnostic navigation
+    {
+        "folke/trouble.nvim",
+        dependencies = { "nvim-tree/nvim-web-devicons" },
+        cmd = "Trouble",
+        keys = {
+            { "<leader>xx", desc = "Workspace diagnostics" },
+            { "<leader>xd", desc = "Document diagnostics" },
+            { "<leader>xl", desc = "Location list" },
+            { "<leader>xq", desc = "Quickfix list" },
+        },
+        config = function()
+            require("trouble").setup()
+            vim.keymap.set("n", "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Workspace diagnostics" })
+            vim.keymap.set(
+                "n",
+                "<leader>xd",
+                "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+                { desc = "Document diagnostics" }
+            )
+            vim.keymap.set("n", "<leader>xl", "<cmd>Trouble loclist toggle<cr>", { desc = "Location list" })
+            vim.keymap.set("n", "<leader>xq", "<cmd>Trouble qflist toggle<cr>", { desc = "Quickfix list" })
+        end,
+    },
+}

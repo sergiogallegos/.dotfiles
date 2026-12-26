@@ -1,0 +1,13 @@
+{
+  "JsPrettier": {
+    "auto_format_on_save": true,
+    "auto_format_on_save_requires_prettier_config": true,
+    "node_path": "@NODE@",
+    "prettier_options": {},
+    "auto_format_on_save_excludes": [
+      "*/node_modules/*",
+      "*.min.ts",
+      "*.d.ts"
+    ]
+  }
+}
