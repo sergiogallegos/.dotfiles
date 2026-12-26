@@ -6,7 +6,7 @@ One public repository for three operating systems. Each profile records what a l
 | --- | --- | --- |
 | Arch Linux with Omarchy | [Linux setup](linux/omarchy/README.md) | Desktop, terminals, editor settings, languages and developer packages. Restore tested in a disposable home. |
 | Windows | [Windows setup](windows/README.md) | PowerShell inventory and WinGet restore. Waiting for the first Windows review. |
-| macOS | [macOS setup](macos/README.md) | Homebrew inventory and Brewfile restore. Waiting for the first Mac review. |
+| macOS | [macOS setup](macos/README.md) | Reviewed Homebrew tools, Sublime Text, Zsh, terminals and editor settings. Restore tested in a temporary home on Apple Silicon. |
 
 ## Give a local agent a task
 

@@ -1,0 +1,25 @@
+# ─── Font ──────────────────────────────
+# Xcode theme files select Droid Sans Mono 14 pt.
+
+# ─── Appearance ───────────────────────────
+# Keep the Xcode dark theme regardless of macOS appearance.
+theme = Xcode-Dark
+window-theme = dark
+background-opacity = 0.98
+cursor-style = bar
+cursor-style-blink = false
+
+# ─── Platform Specific: macOS Only ──────
+macos-non-native-fullscreen = "visible-menu"
+macos-option-as-alt = "left"
+macos-titlebar-style = "transparent"
+
+# ─── Behavior ──────────────────────────────
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = discrete:1
+window-save-state = "default"
+copy-on-select = "clipboard"
+window-padding-x = 12
+# Keep top padding, with no extra padding below terminal content.
+window-padding-y = 10,0
+window-padding-balance = true

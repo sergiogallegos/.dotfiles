@@ -1,0 +1,86 @@
+# ~/.config/starship.toml
+
+# ─── General Appearance ───────────────────────────────
+add_newline = false
+format = """
+$username$hostname$directory$git_branch$git_status$package$nodejs$python$rust$zig$cmd_duration$line_break$character
+"""
+
+# ─── Prompt Symbols ───────────────────────────────────
+[character]
+success_symbol = "[➜](bold green)"
+error_symbol = "[✗](bold red)"
+vicmd_symbol = "[V](bold yellow)"
+
+# ─── Username & Hostname ─────────────────────────────
+[username]
+show_always = false
+style_user = "bold blue"
+style_root = "bold red"
+
+[hostname]
+disabled = true
+
+# ─── Directory ────────────────────────────────────────
+[directory]
+style = "blue"
+truncation_length = 3
+truncation_symbol = "…/"
+
+# ─── Git ──────────────────────────────────────────────
+[git_branch]
+symbol = " "
+style = "purple"
+
+[git_status]
+style = "yellow"
+conflicted = "⚔️ "
+ahead = "⇡${count}"
+behind = "⇣${count}"
+modified = "✚"
+untracked = "?"
+staged = "+"
+
+# ─── Package Version ─────────────────────────────────
+[package]
+symbol = "📦 "
+style = "208"
+format = "[$symbol$version]($style) "
+
+# ─── Node.js ─────────────────────────────────────────
+[nodejs]
+symbol = " "
+style = "green"
+format = "[$symbol$version]($style) "
+detect_files = ["package.json"]
+detect_extensions = []
+detect_folders = []
+
+# ─── Python ──────────────────────────────────────────
+[python]
+disabled = false
+symbol = " "
+style = "blue"
+format = "[$symbol($virtualenv) $version]($style) "
+python_binary = "python3"
+detect_extensions = ["py"]
+
+# ─── Rust ────────────────────────────────────────────
+[rust]
+symbol = " "
+style = "red"
+
+# ─── Zig ─────────────────────────────────────────────
+[zig]
+symbol = "⚡ "
+style = "yellow"
+
+# ─── Command Duration ────────────────────────────────
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+style = "bold yellow"
+
+# ─── Battery (optional) ──────────────────────────────
+[battery]
+disabled = true

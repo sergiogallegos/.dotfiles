@@ -1,0 +1,19 @@
+[[language]]
+name = "python"
+auto-format = true
+formatter = { command = "black", args = ["-"] }
+
+[[language]]
+name = "cpp"
+auto-format = true
+formatter = { command = "clang-format", args = [] }
+
+[[language]]
+name = "rust"
+auto-format = true
+formatter = { command = "rustfmt" }
+
+[[language]]
+name = "json"
+auto-format = true
+formatter = { command = "jq", args = ["."] }

@@ -1,0 +1,38 @@
+theme = "emacs"
+
+[editor]
+auto-save = true
+true-color = true
+cursorline = true
+bufferline = "multiple"
+idle-timeout = 200
+completion-trigger-len = 1
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.soft-wrap]
+enable = true
+
+[editor.statusline]
+left = ["mode", "file-name"]
+right = ["diagnostics", "position"]
+
+[keys.normal]
+C-s = ":w"
+C-q = ":q"
+C-h = ":bp"                               # Previous buffer
+C-l = ":bn"                               # Next buffer
+C-w = ":bc"                               # Close buffer
+space = { w = ":w", q = ":q", x = ":wq" }
+H = "select_prev_sibling"
+L = "select_next_sibling"
+
+[keys.insert]
+C-s = ":w"
+
+[editor.lsp]
+display-messages = true
+display-inlay-hints = true
