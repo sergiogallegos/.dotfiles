@@ -1,5 +1,6 @@
 #requires -Version 7
 param(
+    [switch]$Sublime,
     [switch]$Apply,
     [switch]$Replace,
     [ValidateNotNullOrEmpty()][string]$TestRoot
@@ -20,14 +21,25 @@ $targets = [ordered]@{
     'wezterm.lua' = $terminal
     'starship.toml' = $promptFile
 }
+if ($Sublime) {
+    . "$PSScriptRoot/sublime.ps1"
+    $settings = Get-SublimeSettings
+    $appData = if ($TestRoot) { Join-Path $base 'AppData/Roaming' } else { $env:APPDATA }
+    $targets = [ordered]@{}
+    foreach ($name in $settings.Keys) {
+        $targets[$name] = Join-Path $appData "Sublime Text/Packages/User/$name"
+    }
+}
 foreach ($name in $targets.Keys) {
-    $source = Join-Path $PSScriptRoot "config/$name"
+    $content = if ($Sublime) { $settings[$name] } else {
+        Get-Content -LiteralPath (Join-Path $PSScriptRoot "config/$name") -Raw
+    }
     $dest = $targets[$name]
     if (![IO.Path]::IsPathFullyQualified($dest)) { throw "Expected absolute destination for $name" }
     $existing = Get-Item -LiteralPath $dest -Force -ErrorAction SilentlyContinue
     if ($existing) {
         if ($existing.PSIsContainer -or $existing.LinkType) { throw "Refusing directory or link at $dest" }
-        if ((Get-FileHash -LiteralPath $source).Hash -eq (Get-FileHash -LiteralPath $dest).Hash) {
+        if ([IO.File]::ReadAllText($dest) -ceq $content) {
             Write-Output "Unchanged $dest"
             continue
         }
@@ -40,13 +52,13 @@ foreach ($name in $targets.Keys) {
             $backup = "$dest.bak-$([guid]::NewGuid())"
             [IO.File]::Copy($dest, $backup)
             Write-Output "Backup saved to $backup"
-            [IO.File]::Copy($source, $dest, $true)
+            [IO.File]::WriteAllText($dest, $content)
         }
     } else {
         Write-Output "Create $dest"
         if ($Apply) {
             [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dest)) | Out-Null
-            [IO.File]::Copy($source, $dest)
+            New-Item -ItemType File -Path $dest -Value $content | Out-Null
         }
     }
 }

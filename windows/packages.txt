@@ -4,4 +4,5 @@ Microsoft.PowerShell
 Microsoft.WindowsTerminal
 Microsoft.VisualStudioCode
 Neovim.Neovim
+SublimeHQ.SublimeText.4
 wez.wezterm

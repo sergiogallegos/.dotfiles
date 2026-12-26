@@ -14,7 +14,7 @@ Start with Git and WinGet available. Each restore command previews by default.
 
 Add `-Apply` to each command you want to run. The groups are independent.
 
-- [Core](packages.txt) installs Git, PowerShell, Windows Terminal, WezTerm, VS Code and Neovim.
+- [Core](packages.txt) installs Git, PowerShell, Windows Terminal, WezTerm, VS Code, Sublime Text and Neovim.
 - [Toolchains](toolchains.txt) installs Go, CMake, .NET SDKs 8 and 10, Node.js, Python 3.12, Rustup and Zig. Review project SDK requirements separately.
 - [Extensions](extensions.txt) installs selected VS Code extensions. Open a new shell after installing VS Code so the `code` command is available.
 
@@ -38,6 +38,41 @@ Merge these snippets manually after backing up the destination files. This prese
 - [Windows Terminal](snippets/terminal.json) contains appearance settings for `profiles.defaults` and one Gruvbox Dark entry to merge by name into `schemes`. Open Settings → Open JSON file. Leave account, startup and elevation preferences local.
 - [VS Code](snippets/vscode.json) contains font and minimap preferences for `$env:APPDATA/Code/User/settings.json`. Iosevka Term is optional.
 - [Neovim](snippets/nvim.lua) contains editor options for `$env:LOCALAPPDATA/nvim/init.lua`. Set the leader before loading plugins.
+
+## Sublime Text 4
+
+Core includes Sublime Text. For just this editor, run
+`winget install --id SublimeHQ.SublimeText.4 --exact --source winget --no-upgrade`.
+Add the folder containing `subl.exe` (normally `%ProgramFiles%\Sublime Text`) to your
+user Path in Windows Environment Variables. Reopen your terminal and run
+`subl --version` and `subl .` to open the current directory.
+
+Install Package Control from Sublime's Tools menu, then close Sublime.
+With Node.js, npm and a stable Rust toolchain available, install any missing tools
+and preview the settings from this directory.
+
+~~~powershell
+rustup component add rust-analyzer rustfmt clippy rust-src
+npm.cmd install --global typescript typescript-language-server pyright prettier
+./configs.ps1 -Sublime
+./configs.ps1 -Sublime -Apply
+~~~
+
+The Sublime switch selects only the seven editor settings under
+`$env:APPDATA/Sublime Text/Packages/User`. The same conflict and backup rules
+apply. If Package Control has already created its settings file, merge the
+installed package names into it. Restart and verify Alabaster Color Scheme,
+JsPrettier and LSP. Hide the minimap and Open Files section using the View menu.
+Keep tabs and the status bar visible. Install Cascadia Mono if missing.
+
+The [renderer](sublime.ps1) uses the [macOS templates](../macos/home/Library/Application%20Support/Sublime%20Text/Packages/User)
+shared in appearance and behavior with Linux. It resolves Windows executable paths
+and selects the global Prettier JavaScript entry point for TypeScript and TSX.
+Formatting on save requires a Prettier config for those files. Rust uses LSP formatting.
+
+Run `./test.ps1 -Sublime` with the tools installed to test in a temporary directory.
+Native checks covered the launcher, plugin loading and settings restore.
+Language servers still need verification in real projects.
 
 ## Optional Visual Studio setup
 
