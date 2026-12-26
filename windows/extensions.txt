@@ -1,0 +1,10 @@
+golang.go
+ms-dotnettools.csdevkit
+ms-python.python
+ms-toolsai.jupyter
+ms-vscode.cmake-tools
+ms-vscode.cpptools
+ms-vscode.powershell
+rust-lang.rust-analyzer
+vscodevim.vim
+ziglang.vscode-zig

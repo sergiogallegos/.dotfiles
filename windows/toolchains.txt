@@ -1,0 +1,9 @@
+# Optional compilers, SDKs and build tools
+GoLang.Go
+Kitware.CMake
+Microsoft.DotNet.SDK.8
+Microsoft.DotNet.SDK.10
+OpenJS.NodeJS
+Python.Python.3.12
+Rustlang.Rustup
+zig.zig

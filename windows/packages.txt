@@ -1,1 +1,7 @@
-# Pending review on Windows. One public WinGet ID per line.
+# Core shell, terminals and editors
+Git.Git
+Microsoft.PowerShell
+Microsoft.WindowsTerminal
+Microsoft.VisualStudioCode
+Neovim.Neovim
+wez.wezterm
