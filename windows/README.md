@@ -35,9 +35,38 @@ Preview all replacements with `./configs.ps1 -Replace`. Only use `./configs.ps1 
 
 Merge these snippets manually after backing up the destination files. This preserves local profiles, keybindings and plugins.
 
-- [Windows Terminal](snippets/terminal.json) contains appearance settings for `profiles.defaults` and one Gruvbox Dark entry to merge by name into `schemes`. Open Settings → Open JSON file. Leave account, startup and elevation preferences local.
 - [VS Code](snippets/vscode.json) contains font and minimap preferences for `$env:APPDATA/Code/User/settings.json`. Iosevka Term is optional.
 - [Neovim](snippets/nvim.lua) contains editor options for `$env:LOCALAPPDATA/nvim/init.lua`. Set the leader before loading plugins.
+
+## Rex and Windows Terminal
+
+Install Rex separately. Open each terminal once to create its settings, then
+close it when convenient. Run from this directory with PowerShell 7 and Python 3.11+.
+
+~~~powershell
+./fonts.ps1
+python test_terminals.py
+python terminals.py
+~~~
+
+After preview, run `./fonts.ps1 -Apply` and `python terminals.py --apply`.
+The font script downloads the original Android Droid Sans Mono into ignored
+storage, checks its SHA-256 and registers it for the current user if missing.
+Reopen the apps to check the font and spacing.
+
+The merge skips apps without a settings file. It applies [Rex preferences](config/rex/config.ini)
+and a personal Xcode palette under LocalAppData/Superlogical/Rex. The
+[Windows Terminal snippet](snippets/terminal.json) targets the stable Store
+edition, sets profile defaults and removes font face, weight, size and scheme
+overrides from profiles named Windows PowerShell. Other profiles retain their
+overrides. The script rewrites JSON formatting and requires strict JSON.
+For commented settings, merge the snippet manually after making a backup.
+
+Both terminals use Droid Sans Mono Regular 14 and the macOS Ghostty ANSI colors.
+Rex uses a steady caret, 1.05 line height and its built-in icon fallback.
+Run the preview again to verify. To roll back, close the apps and copy each
+printed private backup over its original file. Remove the personal palette if
+newly created. Uninstall the font in Windows Settings only if newly installed.
 
 ## Sublime Text 4
 
